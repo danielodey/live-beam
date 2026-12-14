@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Prevent search engines from indexing the temporary suspension notice -->
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Service Temporarily Unavailable</title>
+  <style>
+    /* ==========================================================================
+       Base & Theme Variables (Zero External Dependencies)
+       ========================================================================== */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --border-card: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --status-bg: #fef2f2;
+      --status-border: #fecaca;
+      --status-text: #b91c1c;
+      --status-dot: #dc2626;
+
+      --icon-bg: #f1f5f9;
+      --icon-color: #334155;
+
+      --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.06),
+                     0 4px 10px -6px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Automatic Dark Mode Support for Modern Mobile Devices */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-page: #0b1120;
+        --bg-card: #111827;
+        --border-card: #1f2937;
+        --text-primary: #f8fafc;
+        --text-secondary: #cbd5e1;
+        --text-muted: #94a3b8;
+
+        --status-bg: rgba(220, 38, 38, 0.12);
+        --status-border: rgba(248, 113, 113, 0.25);
+        --status-text: #fca5a5;
+        --status-dot: #ef4444;
+
+        --icon-bg: #1e293b;
+        --icon-color: #e2e8f0;
+
+        --shadow-card: 0 20px 35px -10px rgba(0, 0, 0, 0.5);
+      }
+    }
+
+    /* ==========================================================================
+       Reset & Mobile-First Layout
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.5;
+    }
+
+    .page-wrapper {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    /* ==========================================================================
+       Card Component
+       ========================================================================== */
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      box-shadow: var(--shadow-card);
+      text-align: center;
+    }
+
+    @media (min-width: 480px) {
+      .card {
+        padding: 2.5rem 2.25rem;
+      }
+    }
+
+    /* Icon Container */
+    .icon-badge {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 1.25rem;
+      border-radius: 14px;
+      background-color: var(--icon-bg);
+      color: var(--icon-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Status Pill */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.85rem;
+      margin-bottom: 1.15rem;
+      border-radius: 9999px;
+      background-color: var(--status-bg);
+      border: 1px solid var(--status-border);
+      color: var(--status-text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--status-dot);
+      flex-shrink: 0;
+    }
+
+    /* Typography */
+    h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 0.85rem;
+    }
+
+    .description {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.75rem;
+      line-height: 1.6;
+    }
+
+    .description strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       Footer & Status Metadata
+       ========================================================================== */
+    .card-footer {
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-card);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .status-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.75rem;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <main class="page-wrapper">
+    <section class="card" role="alert" aria-labelledby="page-title">
+
+      <!-- Inline SVG Icon (No external image requests) -->
+      <div class="icon-badge" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+
+      <!-- Status Indicator Pill -->
+      <div class="status-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Access Suspended</span>
+      </div>
+
+      <!-- Main Heading -->
+      <h1 id="page-title">Service Temporarily Unavailable</h1>
+
+      <!-- Professional, Non-Defamatory Explanation -->
+      <p class="description">
+        This application is currently unavailable and service has been temporarily suspended.
+        Access cannot be used until the <strong>account and administrative status</strong> is resolved with the development team.
+      </p>
+
+      <!-- Footer Metadata -->
+      <footer class="card-footer">
+        <span class="status-code">Status Code: 503 &mdash; Administrative Hold</span>
+        <span>Managed by Daatra Analytics</span>
+      </footer>
+
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       PWA Service Worker, Cache & Storage Cleanup
+       Ensures mobile users do not continue loading a stale cached version
+       of the application from their device's local storage.
+       ======================================================================== -->
+  <script>
+    (function () {
+      try {
+        // 1. Unregister any active Service Workers
+        if ("serviceWorker" in navigator) {
+          navigator.serviceWorker.getRegistrations().then(function (registrations) {
+            for (var i = 0; i < registrations.length; i++) {
+              registrations[i].unregister();
+            }
+          }).catch(function () {
+            // Silently ignore if restricted by browser policy
+          });
+        }
+
+        // 2. Clear all Cache Storage entries
+        if ("caches" in window) {
+          caches.keys().then(function (cacheNames) {
+            return Promise.all(
+              cacheNames.map(function (cacheName) {
+                return caches.delete(cacheName);
+              })
+            );
+          }).catch(function () {
+            // Silently ignore if restricted by browser policy
+          });
+        }
+
+        // 3. Clear localStorage and sessionStorage
+        if ("localStorage" in window) {
+          window.localStorage.clear();
+        }
+        if ("sessionStorage" in window) {
+          window.sessionStorage.clear();
+        }
+      } catch (e) {
+        // Fail safely on older mobile browsers
+      }
+    })();
+  </script>
+</body>
+</html>
